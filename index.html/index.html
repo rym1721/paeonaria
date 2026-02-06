@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>paeonaria</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Pirata+One&display=swap" rel="stylesheet">
+<style>
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background:
+    url("фон.jpg") top center / 100% auto no-repeat,
+    url("фон2.jpg") top center / 100% auto repeat-y,
+    linear-gradient(#f5f1f1, #f5f1f1);
+}
+
+body {
+  font-family: 'Pirata One', cursive;
+  color: #ffffff;
+  text-shadow: 0 0 6px rgba(42, 16, 46, 0.95);
+}
+
+#contact {
+  padding-top: 20px;
+}
+
+.site-frame {
+  max-width: 950px;
+  margin: 30px auto;
+  padding: 30px;
+  border: 2px solid rgb(0, 0, 0);
+}
+
+header {
+  text-align: center;
+  padding-bottom: 25px;
+  margin-bottom: 40px;
+  border-bottom: 1px solid rgb(0, 0, 0);
+}
+
+header h1 {
+  font-size: 48px;
+  letter-spacing: 4px;
+  margin-bottom: 18px;
+}
+
+nav {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 30px;
+}
+
+nav a {
+  font-size: 22px;
+  color: #ffffff;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+nav a:hover {
+  opacity: 0.7;
+}
+
+section {
+  display: none;
+  padding-bottom: 25px; /* было 50 */
+}
+
+section.active {
+  display: block;
+}
+
+.content {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  align-items: center;
+}
+
+.frame {
+  width: 100%;
+  height: 420px; /* можешь поменять: 380 / 400 / 450 */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.frame img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+.text-block {
+  background: rgba(10, 10, 10, 0.55); /* тёмное стекло */
+  padding: 20px;
+  border-radius: 6px;
+  backdrop-filter: blur(3px);
+}
+
+.text-block h2 {
+  font-size: 34px;
+  letter-spacing: 3px;
+  margin-bottom: 16px;
+}
+
+.text-block p {
+  font-size: 19px;
+  line-height: 1.6;
+}
+
+.icons {
+  margin-top: 1px;
+  display: flex;
+  justify-content: center;
+  gap: 18px;
+}
+
+.icon {
+  width: 220px;   /* ← размер меняешь тут */
+  height: auto;
+}
+
+.icon img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+footer {
+  text-align: center;
+  margin-top: 5px; /* было 1, но можно 4–6 */
+  font-size: 14px;
+  opacity: 0.6;
+}
+
+/* ===== TRANSLATE SECTION ===== */
+.translate-text {
+  font-family: "Playfair Display", serif;
+  max-width: 720px;
+  margin: 0 auto;
+  color: #000000;
+}
+
+.translate-block {
+  margin-bottom: 36px;
+}
+
+.translate-title {
+  font-weight: 600;
+  font-size: 26px;
+  margin-bottom: 6px;
+}
+
+.translate-sub {
+  font-style: italic;
+  font-size: 19px;
+  margin-bottom: 12px;
+}
+
+.translate-body {
+  font-size: 20px;
+  line-height: 1.75;
+}
+
+.translate-text,
+.translate-text * {
+  color: #ffffff;
+  text-shadow: 0 0 6px rgba(15,15,15,0.95);
+}
+
+@media (max-width: 768px) {
+  .site-frame {
+  max-width: 950px;
+  margin: 30px auto;
+  padding: 30px;
+  border: 2px solid rgb(0, 0, 0);
+
+  box-shadow:
+    0 0 25px rgba(0, 0, 0, 0.35),   /* внешняя тень */
+    inset 0 0 18px rgba(0, 0, 0, 0.25); /* внутренняя тень */
+}
+
+  header h1 {
+    font-size: 36px;
+  }
+
+  nav a {
+    font-size: 20px;
+  }
+
+  .content {
+    grid-template-columns: 1fr;
+  }
+
+  .text-block h2 {
+    font-size: 28px;
+  }
+
+  .text-block p {
+    font-size: 17px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="site-frame">
+
+<header>
+  <h1>paeonaria</h1>
+  <nav>
+    <a onclick="openSection('home')">Demons</a>
+    <a onclick="openSection('sirena')">Origin</a>
+    <a onclick="openSection('dragon')">Deals</a>
+    <a onclick="openSection('kitsune')">Use</a>
+    <a onclick="openSection('contact')">Translate</a>
+  </nav>
+</header>
+
+<!-- HOME -->
+<section id="home" class="active">
+  <div class="content">
+    <div class="frame"><img src="рамка.png"></div>
+
+    <div class="text-block">
+      <h2>About Demons</h2>
+      <p>
+       Demons appear in myths as beings that exist alongside humanity, not above it. They are not fallen angels by default, nor embodiments of abstract evil. Demons are intelligences shaped by repetition: desire, violence, fear, hunger. Where humans repeat an action long enough, something forms to reflect it. 
+      </p>
+
+      <!-- ИКОНКИ ТЕПЕРЬ ПОД ТЕКСТОМ -->
+      <div class="icons">
+        <div class="icon"><img src="1.png"></div>
+        
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SIRENA -->
+<section id="sirena">
+  <div class="content">
+    <div class="frame"><img src="рамка2.png"></div>
+    <div class="text-block">
+      <h2>Origin (Christian Version)</h2>
+      <p>
+       In Christian belief, demons originate in two ways. The first are angels who followed Lucifer in rebellion and were cast out with him. These beings retained intelligence and power but lost divine authority. The second are entities created or reshaped by Lucifer after his exile — lesser spirits formed to serve, corrupt, and destroy rather than rule.
+<p>Demons exist to oppose divine order by targeting humans. They do not create life, heal, or build. Their function is degradation: to twist thought, provoke violence, encourage despair, and normalize cruelty. They persist because humanity continues to supply what they need — fear, obsession, and repetition of sin.</p>
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- DRAGON -->
+<section id="dragon">
+  <div class="content">
+    <div class="frame"><img src="рамка3.png"></div>
+    <div class="text-block">
+      <h2>Deals</h2>
+      <p>
+       They push people toward exhaustion, obsession, and isolation. Once a person is no longer useful, the demon withdraws, leaving behind addiction, guilt, or madness. Survivors often believe the worst is over, unaware that abandonment was the final step.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- KITSUNE -->
+<section id="kitsune">
+  <div class="content">
+    <div class="frame"><img src="рамка4.png"></div>
+    <div class="text-block">
+      <h2>Use</h2>
+      <p>
+A demon offers exactly what is asked for: power, survival, silence, success. The cost is paid slowly, through altered behavior, damaged relationships, and irreversible choices. By the time the price is clear, the contract has already been fulfilled.      </p>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="translate-text">
+
+    <div class="translate-block">
+      <div class="translate-title">О демонах</div>
+      <div class="translate-sub">Демоны — не символы зла, а существа, определённые своей функцией.</div>
+      <div class="translate-body">
+        В мифах демоны существуют рядом с человечеством, а не над ним. Они не обязательно падшие ангелы и не воплощения абстрактного зла. Демоны — это разумы, сформированные повторением: желания, насилия, страха, голода. Там, где люди достаточно долго повторяют одно и то же, возникает нечто, что начинает это отражать.
+      </div>
+    </div>
+
+    <div class="translate-block">
+      <div class="translate-title">Происхождение (христианская версия)</div>
+      <div class="translate-sub">Демоны создаются, а не рождаются.</div>
+      <div class="translate-body">
+        В христианском представлении демоны происходят двумя путями. Первые — это ангелы, последовавшие за Люцифером в мятеже и низвергнутые вместе с ним. Они сохранили разум и силу, но утратили божественную власть. Вторые — сущности, созданные или искажённые Люцифером уже после падения, низшие духи, предназначенные не для управления, а для служения разрушению.
+
+<p>Демоны существуют для противостояния божественному порядку через людей. Они не создают жизнь, не исцеляют и не строят. Их функция — разложение: искажать мышление, провоцировать насилие, поощрять отчаяние и делать жестокость нормой. Они продолжают существовать потому, что человечество постоянно даёт им необходимое — страх, одержимость и повторение греха.</p>
+      </div>
+    </div>
+
+    <div class="translate-block">
+      <div class="translate-title">Сделки</div>
+      <div class="translate-sub">Демоны не лгут о цене — они лгут о результате.</div>
+      <div class="translate-body">
+        Демон даёт ровно то, о чём просят: силу, выживание, тишину, успех. Плата взимается медленно — через изменённое поведение, разрушенные связи и необратимые решения. К моменту, когда цена становится очевидной, сделка уже выполнена.
+      </div>
+    </div>
+
+    <div class="translate-block">
+      <div class="translate-title">Использование</div>
+      <div class="translate-sub">Демоны используют людей так же, как используют инструменты — до поломки.</div>
+      <div class="translate-body">
+        Они доводят человека до истощения, одержимости и изоляции. Когда человек перестаёт быть полезным, демон отступает, оставляя зависимость, вину или безумие. Выжившие часто думают, что худшее позади, не понимая, что оставление и было последним этапом.
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<footer>
+  <a href="https://t.me/dalpamm" target="_blank" style="color:inherit; text-decoration:none;">
+    @dalpamm
+  </a>
+</footer>
+
+</div>
+
+<script>
+function openSection(id) {
+  document.querySelectorAll("section").forEach(s => s.classList.remove("active"));
+  document.getElementById(id).classList.add("active");
+}
+</script>
+
+</body>
+</html>
